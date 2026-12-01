@@ -1,0 +1,29 @@
+# Matriz de inventario: [Código, Nombre, Stock Actual, Stock Mínimo]
+inventario = [
+    ["ART-001", "Guantes desechables", 150, 200],
+    ["ART-002", "Jeringas 5ml", 500, 300],
+    ["ART-003", "Alcohol en gel", 40, 100],
+    ["ART-004", "Termómetros digitales", 85, 80],
+    ["ART-005", "Mascarillas quirúrgicas", 2000, 1500]
+]
+
+# Función para calcular la cantidad a pedir
+def calcular_pedido(stock_actual, stock_minimo):
+    if stock_actual < stock_minimo:
+        return stock_minimo - stock_actual
+    return 0
+
+# Mostrar resultados
+print("=" * 55)
+print("📋 ARTÍCULOS Y CANTIDAD A REABASTECER")
+print("=" * 55)
+print(f"{'Artículo':<30} | {'Cantidad a pedir':>15}")
+print("-" * 55)
+
+for articulo in inventario:
+    codigo, nombre, actual, minimo = articulo
+    cantidad = calcular_pedido(actual, minimo)
+    print(f"{nombre:<30} | {cantidad:>15}")
+
+print("=" * 55)
+print("✅ Proceso finalizado")
